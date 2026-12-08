@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automação de precificação e dados — Gabriel Bino</title>
+<meta name="description" content="Estudo de caso: automação da precificação de compras com Python, pandas, Selenium, RPA e SQL Server, e outros pipelines de dados.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f5e78'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'>GB</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Gabriel<span>.</span>Bino</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../index.html#projetos">Projetos</a>
+      <a class="cta" href="../curriculo.html">Currículo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="case-hero">
+    <a class="back" href="../index.html#projetos">← Todos os projetos</a>
+    <p class="eyebrow" style="margin-top:20px">Automação · Neosul Distribuidora · 2025–2026</p>
+    <h1>Precificação de compras sem digitação manual</h1>
+    <p class="lead">Automatizei o caminho do relatório até o preço lançado no ERP e, no mesmo período, criei outros
+      pipelines de dados para compras e logística. Tudo em Python, entregue como executável ou linha de comando para
+      quem usa no dia a dia.</p>
+    <dl class="meta">
+      <div><dt>Papel</dt><dd>Analista de Automação Júnior</dd></div>
+      <div><dt>Período</dt><dd>out/2025 – 2026</dd></div>
+      <div><dt>Stack</dt><dd>Python · pandas · Selenium · PyAutoGUI · OpenCV · SQL Server</dd></div>
+      <div><dt>Código</dt><dd>Interno da empresa</dd></div>
+    </dl>
+    <div class="case-media media t-teal">
+      <svg class="flow" viewBox="0 0 800 410" role="img" aria-label="Fluxo da precificação: Qlik e NF-e, Selenium, pandas, planilhas, RPA e ERP">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#0f5e78"/></marker>
+          <filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f2a33" flood-opacity=".12"/></filter>
+        </defs>
+        <g font-family="Inter, Segoe UI, sans-serif" text-anchor="middle">
+          <g filter="url(#sh)" fill="#fff" stroke="#c9dde3">
+            <rect x="40" y="50" width="200" height="110" rx="14"/><rect x="300" y="50" width="200" height="110" rx="14"/><rect x="560" y="50" width="200" height="110" rx="14"/>
+            <rect x="560" y="240" width="200" height="110" rx="14"/><rect x="300" y="240" width="200" height="110" rx="14"/>
+            <rect x="40" y="240" width="200" height="110" rx="14" fill="#0f5e78" stroke="#0f5e78"/>
+          </g>
+          <g fill="#0f5e78" font-size="13" font-weight="700" letter-spacing="1">
+            <text x="140" y="84">1 · ORIGEM</text><text x="400" y="84">2 · EXTRAÇÃO</text><text x="660" y="84">3 · ETL</text>
+            <text x="660" y="274">4 · SAÍDA</text><text x="400" y="274">5 · RPA</text><text x="140" y="274" fill="#bfe3ec">6 · DESTINO</text>
+          </g>
+          <g fill="#12151c" font-size="21" font-weight="700">
+            <text x="140" y="116">Qlik + NF-e</text><text x="400" y="116">Selenium</text><text x="660" y="116">pandas</text>
+            <text x="660" y="306">Planilhas</text><text x="400" y="306">PyAutoGUI</text><text x="140" y="306" fill="#fff">ERP</text>
+          </g>
+          <g fill="#5b6576" font-size="14">
+            <text x="140" y="140">relatórios e XML</text><text x="400" y="140">download automático</text><text x="660" y="140">markup por política</text>
+            <text x="660" y="330">uma por política</text><text x="400" y="330">+ OpenCV na tela</text><text x="140" y="330" fill="#d8eef3">preços atualizados</text>
+          </g>
+          <g stroke="#0f5e78" stroke-width="3" fill="none" marker-end="url(#ar)">
+            <path d="M244 105h50"/><path d="M504 105h50"/><path d="M660 164v70"/><path d="M556 295h-50"/><path d="M296 295h-50"/>
+          </g>
+          <text x="400" y="392" fill="#5b6576" font-size="15">SQL Server (pyodbc) · Clean Architecture · processamento paralelo · pytest</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <article class="prose">
+    <h2>O problema</h2>
+    <p>Para atualizar preços, a área de compras precisava baixar relatórios no Qlik, calcular o preço de cada produto
+      conforme a política comercial, montar uma planilha por política e lançar tudo no ERP. É um processo repetitivo,
+      que toma horas e em que um erro de digitação vira preço errado na nota.</p>
+
+    <h2>Primeira versão: ponta a ponta</h2>
+    <ul>
+      <li><strong>Extração:</strong> Selenium entra no Qlik e baixa os relatórios sem intervenção.</li>
+      <li><strong>ETL:</strong> pandas e openpyxl limpam os dados, aplicam o markup de cada política e geram uma planilha
+        por política.</li>
+      <li><strong>Importação:</strong> um robô com PyAutoGUI abre o ERP e importa cada planilha.</li>
+      <li><strong>Entrega:</strong> interface simples em tkinter, empacotada com PyInstaller como executável, para a
+        área de compras rodar sozinha. Logs e testes com pytest.</li>
+    </ul>
+
+    <h2>Segunda etapa: refatoração</h2>
+    <p>Com o processo validado, reescrevi a precificação em <strong>Clean Architecture</strong>, separando domínio
+      (produto, nota fiscal, política, fornecedor), casos de uso e infraestrutura.</p>
+    <ul>
+      <li>Leitura direta dos <strong>XMLs de NF-e</strong> e consultas ao <strong>SQL Server</strong> com pyodbc, no lugar de parte dos relatórios.</li>
+      <li>Cálculo de custo médio e de preço como serviços testáveis, com relatórios de auditoria e validação.</li>
+      <li><strong>Processamento paralelo</strong> para os lotes grandes.</li>
+      <li>RPA com <strong>reconhecimento de imagem (OpenCV)</strong>, que localiza os campos na tela em vez de depender de coordenadas fixas.</li>
+      <li>Qualidade com pytest e cobertura, black, flake8, mypy e pylint.</li>
+    </ul>
+
+    <h2>Outros pipelines de dados</h2>
+    <ul>
+      <li><strong>Endereçamento de flow rack:</strong> pipeline em 8 etapas (carregar, limpar, filtrar, ranquear por
+        categoria, montar o layout, apontar problemas, cruzar e exportar) que sugere onde cada produto fica no
+        armazém pela curva de giro. CLI em Typer, regras em arquivo de configuração e testes.</li>
+      <li><strong>Carga de custos gerenciais:</strong> lê as planilhas de custo por estado na rede e grava no SQL Server
+        com SQLAlchemy, com mapeamento de colunas configurável e entrega em executável.</li>
+      <li><strong>Protótipo do Pescador:</strong> antes de virar módulo do portal, validei o painel de triagem comercial
+        num protótipo estático alimentado por um script Python, com cerca de 22 mil registros reais.</li>
+    </ul>
+
+    <p class="callout">O código destes projetos é da empresa e não está público. Posso mostrar trechos e explicar as
+      decisões numa conversa.</p>
+  </article>
+
+  <nav class="next" aria-label="Outros estudos de caso">
+    <a href="opendesk.html"><small>← Anterior</small><b>NEROS / OpenDesk</b></a>
+    <a href="atende-bot.html"><small>Próximo →</small><b>Atende-bot</b></a>
+  </nav>
+</main>
+
+<footer><div class="wrap">Gabriel Fernandes Bino · <a href="mailto:contato.gabrielbino@gmail.com">contato.gabrielbino@gmail.com</a></div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

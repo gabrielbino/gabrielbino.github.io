@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taxi Growth — Gabriel Bino</title>
+<meta name="description" content="Estudo de caso: atribuição do anúncio no Google Ads até a corrida paga no WhatsApp, com conversões offline e fidelização dentro da LGPD.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f5e78'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'>GB</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Gabriel<span>.</span>Bino</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../index.html#projetos">Projetos</a>
+      <a class="cta" href="../curriculo.html">Currículo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="case-hero">
+    <a class="back" href="../index.html#projetos">← Todos os projetos</a>
+    <p class="eyebrow" style="margin-top:20px">Marketing e dados · 2026</p>
+    <h1>Taxi Growth: do clique no anúncio à corrida paga</h1>
+    <p class="lead">Plataforma para taxistas que anunciam no Google Ads. Ela liga cada lead à corrida fechada pelo
+      WhatsApp, devolve ao Google Ads a conversão com o valor real e cuida da fidelização dentro da LGPD.</p>
+    <dl class="meta">
+      <div><dt>Papel</dt><dd>Arquitetura e desenvolvimento</dd></div>
+      <div><dt>Período</dt><dd>2026</dd></div>
+      <div><dt>Stack</dt><dd>TypeScript · tRPC · MySQL · Google Ads API · WhatsApp</dd></div>
+      <div><dt>Links</dt><dd><a href="https://github.com/gabrielbino/painel-trafego-pago-taxi" rel="noopener">Código</a></dd></div>
+    </dl>
+    <div class="case-media media t-dark">
+      <div class="browser"><img src="../assets/img/taxi-painel.webp" alt="Painel de campanhas"></div>
+    </div>
+  </section>
+
+  <article class="prose">
+    <h2>O problema</h2>
+    <p>O taxista paga por clique, mas o cliente fecha a corrida no WhatsApp, fora do site. O Google Ads nunca fica
+      sabendo qual anúncio virou dinheiro, então otimiza para cliques e não para corridas. E quem já andou uma vez
+      raramente é chamado de novo.</p>
+
+    <h2>O que construí</h2>
+    <ul>
+      <li><strong>Rastreamento próprio</strong> de visitas, identificando o canal pelo gclid, pelas UTMs ou pelo referrer.</li>
+      <li><strong>Código de referência</strong> no texto pré-preenchido do link do WhatsApp, que liga o telefone à visita,
+        ao gclid e à campanha. O navegador não enxerga o telefone; o código resolve isso.</li>
+      <li><strong>Vínculo forte ou por proximidade de tempo</strong>, sem nunca inventar uma atribuição.</li>
+      <li><strong>Conversões offline</strong> enviadas ao Google Ads com o valor real da corrida, em três modos:
+        simulação, validação e envio.</li>
+      <li><strong>Motor de fidelização:</strong> oferta de volta agendada e voucher, com janela de envio no fuso do
+        cliente e intervalo mínimo entre mensagens.</li>
+      <li><strong>Painel</strong> com visão geral, leads, fila de mensagens, Ads e uma aba de demonstração com leads sintéticos.</li>
+    </ul>
+
+    <h2>Decisões técnicas</h2>
+    <ul>
+      <li><strong>LGPD no modelo de dados:</strong> regras de consentimento diferentes para mensagem de serviço e para oferta
+        comercial, e "PARE" cancela na hora tudo o que estava na fila.</li>
+      <li><strong>Idempotência:</strong> a mesma confirmação repetida não gera mensagem nem conversão duplicada.</li>
+      <li><strong>Telefones normalizados em E.164</strong>, incluindo o nono dígito.</li>
+      <li><strong>Monorepo pnpm</strong> com regras de domínio puras e testadas, e um validador próprio que compara o
+        schema do Drizzle com o SQL escrito à mão.</li>
+    </ul>
+
+    <h2>Em números</h2>
+    <div class="numbers">
+      <div><b>147</b><span>testes automatizados</span></div>
+      <div><b>16</b><span>tabelas</span></div>
+      <div><b>4</b><span>pacotes no monorepo</span></div>
+    </div>
+  </article>
+
+  <h2 class="prose" style="font-size:24px;letter-spacing:-.02em;color:var(--ink);margin:48px 0 0">Telas e arquitetura</h2>
+  <div class="gallery">
+    <figure><button type="button"><img src="../assets/img/taxi-painel.webp" alt="Painel de campanhas" loading="lazy"></button><figcaption>Painel de campanhas com gasto, leads e custo por lead</figcaption></figure>
+    <figure><button type="button"><img src="../assets/img/taxi-landing.webp" alt="Landing page" loading="lazy"></button><figcaption>Landing page com rastreamento e consentimento de cookies</figcaption></figure>
+  </div>
+  <div class="gallery square" style="grid-template-columns:1fr;max-width:760px">
+    <figure><button type="button"><img src="../assets/img/taxi-arquitetura.webp" alt="Diagrama de arquitetura" loading="lazy"></button><figcaption>Arquitetura: do clique no anúncio ao ciclo fechado com o Google Ads</figcaption></figure>
+  </div>
+
+  <nav class="next" aria-label="Outros estudos de caso">
+    <a href="atende-bot.html"><small>← Anterior</small><b>Atende-bot</b></a>
+    <a href="opendesk.html"><small>Próximo →</small><b>NEROS / OpenDesk</b></a>
+  </nav>
+</main>
+
+<footer><div class="wrap">Gabriel Fernandes Bino · <a href="mailto:contato.gabrielbino@gmail.com">contato.gabrielbino@gmail.com</a></div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

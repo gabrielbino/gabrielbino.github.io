@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atende-bot — Gabriel Bino</title>
+<meta name="description" content="Estudo de caso: SaaS de atendimento, agenda e retorno de clientes pelo WhatsApp para pequenos negócios.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f5e78'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'>GB</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Gabriel<span>.</span>Bino</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../index.html#projetos">Projetos</a>
+      <a class="cta" href="../curriculo.html">Currículo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="case-hero">
+    <a class="back" href="../index.html#projetos">← Todos os projetos</a>
+    <p class="eyebrow" style="margin-top:20px">SaaS próprio · 2026</p>
+    <h1>Atende-bot: atendimento, agenda e retorno de clientes pelo WhatsApp</h1>
+    <p class="lead">Um assistente atende e agenda pelo WhatsApp, o dono acompanha o dia num painel no celular e o
+      sistema avisa quando um cliente já deveria ter voltado. Projetei e construí sozinho, do documento de produto ao deploy.</p>
+    <dl class="meta">
+      <div><dt>Papel</dt><dd>Produto, desenvolvimento e infra</dd></div>
+      <div><dt>Status</dt><dd>Lançamento com o primeiro cliente (lava-car)</dd></div>
+      <div><dt>Stack</dt><dd>TypeScript · React · tRPC · PostgreSQL · Claude</dd></div>
+      <div><dt>Links</dt><dd><a href="mailto:contato.gabrielbino@gmail.com?subject=Demo%20do%20Atende-bot">Pedir demonstração</a></dd></div>
+    </dl>
+    <div class="case-media media t-green">
+      <div class="phones">
+        <div class="phone"><img src="../assets/img/atende-agenda.webp" alt="Agenda do dia"></div>
+        <div class="phone"><img src="../assets/img/atende-conversa.webp" alt="Conversa com o assistente"></div>
+        <div class="phone"><img src="../assets/img/atende-retorno.webp" alt="Retorno de clientes"></div>
+      </div>
+    </div>
+  </section>
+
+  <article class="prose">
+    <h2>O problema</h2>
+    <p>Um negócio de serviço pequeno, como uma lavação de carros, vive três dores: o dono passa o dia respondendo preço
+      e horário no WhatsApp, não sabe quantos pediram orçamento e não vieram, e não percebe quando um cliente que vinha
+      a cada 15 dias some.</p>
+
+    <h2>O que construí</h2>
+    <ul>
+      <li><strong>Assistente no WhatsApp</strong> que responde, confere a agenda e marca o horário, com confirmação do cliente.</li>
+      <li><strong>Painel mobile-first (PWA)</strong> para o dono: Hoje, Agenda, Conversas, Clientes, Retorno, Indicadores e Configurações.</li>
+      <li><strong>Retorno de clientes:</strong> calcula a frequência de cada cliente e mostra quem já passou da hora de voltar,
+        respeitando quem não autorizou mensagens.</li>
+      <li><strong>Indicadores:</strong> faturamento, ticket médio, clientes novos e quantos do mês anterior voltaram.</li>
+      <li><strong>Multi-negócio:</strong> área do administrador da plataforma para liberar, suspender e reativar negócios.</li>
+      <li><strong>Login sem senha:</strong> código de 6 dígitos enviado pelo WhatsApp.</li>
+      <li><strong>Modo demonstração</strong> com simulador de WhatsApp e seed com ~4 meses de histórico fictício.</li>
+    </ul>
+
+    <h2>Decisões técnicas</h2>
+    <ul>
+      <li><strong>Regras primeiro, IA só quando precisa.</strong> Um interpretador por regras resolve as mensagens
+        comuns. Só o que foge delas vai para o Claude Haiku, o que mantém o custo baixo e previsível.</li>
+      <li><strong>Custo de IA medido por negócio.</strong> Cada chamada registra tokens e custo, para precificar o plano com base no uso real.</li>
+      <li><strong>Desenvolvimento sem instalar banco.</strong> PGlite (Postgres embutido) no desenvolvimento e
+        PostgreSQL em produção, com as mesmas migrações do Drizzle.</li>
+      <li><strong>WhatsApp com WAHA</strong> em contêiner, com webhook assinado por HMAC.</li>
+      <li><strong>Deploy simples:</strong> Docker Compose com app, Postgres, WAHA e Caddy (HTTPS automático).</li>
+      <li><strong>Travas de segurança:</strong> o modo demonstração é recusado em produção e negócio suspenso não entra nem é atendido.</li>
+    </ul>
+
+    <h2>Em números</h2>
+    <div class="numbers">
+      <div><b>13</b><span>telas</span></div>
+      <div><b>63</b><span>testes automatizados</span></div>
+      <div><b>~10 mil</b><span>linhas de TypeScript</span></div>
+    </div>
+    <p class="callout">As telas abaixo são do modo demonstração, com um negócio e clientes fictícios.</p>
+  </article>
+
+  <h2 class="prose" style="font-size:24px;letter-spacing:-.02em;color:var(--ink);margin:48px 0 0">Telas</h2>
+  <div class="gallery phones-grid">
+    <figure><button type="button"><img src="../assets/img/atende-hoje.webp" alt="Tela Hoje" loading="lazy"></button><figcaption>Hoje: agenda, faturado e quem espera resposta</figcaption></figure>
+    <figure><button type="button"><img src="../assets/img/atende-agenda.webp" alt="Agenda" loading="lazy"></button><figcaption>Agenda do dia com status de cada serviço</figcaption></figure>
+    <figure><button type="button"><img src="../assets/img/atende-conversa.webp" alt="Conversa" loading="lazy"></button><figcaption>Conversa: o assistente agenda e confirma</figcaption></figure>
+    <figure><button type="button"><img src="../assets/img/atende-clientes.webp" alt="Clientes" loading="lazy"></button><figcaption>Clientes com histórico de serviços</figcaption></figure>
+    <figure><button type="button"><img src="../assets/img/atende-retorno.webp" alt="Retorno" loading="lazy"></button><figcaption>Retorno: quem já devia ter voltado</figcaption></figure>
+    <figure><button type="button"><img src="../assets/img/atende-indicadores.webp" alt="Indicadores" loading="lazy"></button><figcaption>Indicadores do mês</figcaption></figure>
+  </div>
+
+  <nav class="next" aria-label="Outros estudos de caso">
+    <a href="automacoes.html"><small>← Anterior</small><b>Automação de precificação</b></a>
+    <a href="taxi-growth.html"><small>Próximo →</small><b>Taxi Growth</b></a>
+  </nav>
+</main>
+
+<footer><div class="wrap">Gabriel Fernandes Bino · <a href="mailto:contato.gabrielbino@gmail.com">contato.gabrielbino@gmail.com</a></div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

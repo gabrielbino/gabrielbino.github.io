@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Bino — Currículo</title>
+<meta name="description" content="Gabriel Fernandes Bino — Analista de Automação e Dados. Python, SQL, TypeScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14171f;
+    --body: #333a47;
+    --muted: #677184;
+    --rule: #dde1e8;
+    --accent: #0f5e78;
+    --accent-soft: #e8f2f5;
+    --paper: #ffffff;
+    --bg: #eef0f3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--body);
+    background: var(--bg);
+    font-size: 9.25pt;
+    line-height: 1.42;
+    font-feature-settings: "cv11", "ss01";
+  }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: var(--accent); }
+
+  .toolbar {
+    max-width: 210mm; margin: 24px auto 12px; display: flex; gap: 8px;
+    justify-content: flex-end; font-size: 10pt;
+  }
+  .toolbar a {
+    padding: 8px 14px; border-radius: 6px; background: var(--paper);
+    border: 1px solid var(--rule); color: var(--ink); font-weight: 500;
+  }
+  .toolbar a.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .page {
+    width: 210mm; min-height: 297mm; margin: 0 auto 32px; background: var(--paper);
+    padding: 11.5mm 14mm 9mm; box-shadow: 0 1px 3px rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.06);
+  }
+
+  /* Header */
+  header { display: grid; grid-template-columns: 1fr auto; gap: 4mm 8mm; align-items: end;
+           padding-bottom: 4mm; border-bottom: 2px solid var(--ink); }
+  h1 { font-size: 22pt; line-height: 1.05; color: var(--ink); font-weight: 700; letter-spacing: -0.02em; }
+  .role { margin-top: 1.6mm; font-size: 11pt; color: var(--accent); font-weight: 600; }
+  .stack { margin-top: .6mm; font-size: 9.2pt; color: var(--muted); }
+  .contact { list-style: none; text-align: right; font-size: 8.8pt; line-height: 1.6; color: var(--body); }
+  .contact li span { color: var(--muted); }
+  .contact li.site a { color: var(--accent); font-weight: 600; }
+
+  /* Sections */
+  section { margin-top: 3.7mm; }
+  h2 {
+    font-size: 8.4pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); display: flex; align-items: center; gap: 3mm; margin-bottom: 2.2mm;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+  .summary { color: var(--body); }
+  .summary strong { color: var(--ink); font-weight: 600; }
+
+  .job + .job { margin-top: 2.4mm; }
+  .job-head { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+  .job-title { font-weight: 600; color: var(--ink); font-size: 10pt; }
+  .job-title .org { font-weight: 500; color: var(--body); }
+  .when { font-size: 8.6pt; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .job-note { font-size: 8.8pt; color: var(--muted); margin-top: .3mm; }
+  ul.bullets { margin-top: 1.2mm; padding-left: 4mm; }
+  ul.bullets li { margin-top: .5mm; padding-left: .5mm; }
+  ul.bullets li::marker { color: var(--accent); }
+  .num { color: var(--ink); font-weight: 600; }
+
+  .project { display: grid; grid-template-columns: 34mm 1fr; column-gap: 4mm; }
+  .project + .project { margin-top: 2mm; }
+  .project h3 { font-size: 9.6pt; color: var(--ink); font-weight: 600; }
+  .project .link { display: block; font-size: 7.8pt; color: var(--muted); margin-top: .2mm; }
+  .project .tech { color: var(--accent); font-weight: 500; white-space: nowrap; }
+
+  .skills { display: grid; grid-template-columns: 34mm 1fr; row-gap: 1.2mm; column-gap: 4mm; }
+  .skills dt { font-weight: 600; color: var(--ink); }
+  .skills dd { color: var(--body); }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .edu-title { font-weight: 600; color: var(--ink); }
+
+  /* Responsive (web) */
+  @media screen and (max-width: 820px) {
+    body { font-size: 10.5pt; background: var(--paper); }
+    .toolbar { margin: 16px; justify-content: stretch; }
+    .toolbar a { flex: 1; text-align: center; }
+    .page { width: auto; min-height: 0; padding: 20px 18px 28px; box-shadow: none; margin: 0; }
+    header { grid-template-columns: 1fr; }
+    .contact { text-align: left; }
+    h1 { font-size: 26pt; }
+    .job-head { flex-direction: column; gap: 0; }
+    .two-col { grid-template-columns: 1fr; gap: 12px; }
+    .project { grid-template-columns: 1fr; }
+    .project + .project { margin-top: 12px; }
+    .skills { grid-template-columns: 1fr; }
+    .skills dd { margin-bottom: 6px; }
+    section { margin-top: 22px; }
+  }
+
+  /* Print / PDF */
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .page { margin: 0; box-shadow: none; width: 210mm; height: 297mm; overflow: hidden; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<nav class="toolbar" aria-label="Ações">
+  <a href="index.html">← Portfólio</a>
+  <a class="primary" href="Gabriel-Bino-Curriculo.pdf" download>Baixar PDF</a>
+</nav>
+
+<main class="page">
+  <header>
+    <div>
+      <h1>Gabriel Fernandes Bino</h1>
+      <p class="role">Analista de Automação e Dados</p>
+      <p class="stack">Python · SQL · ETL · RPA · TypeScript · IA aplicada</p>
+    </div>
+    <ul class="contact">
+      <li class="site"><a href="https://gabrielbino.github.io">gabrielbino.github.io</a> · portfólio</li>
+      <li>Palhoça, SC · aberto a remoto</li>
+      <li><a href="tel:+5548988134805">(48) 98813-4805</a></li>
+      <li><a href="mailto:contato.gabrielbino@gmail.com">contato.gabrielbino@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/gabrielfbino/">linkedin.com/in/gabrielfbino</a></li>
+      <li><a href="https://github.com/gabrielbino">github.com/gabrielbino</a></li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>Resumo</h2>
+    <p class="summary">
+      Bacharel em Sistemas de Informação (IFSC, 2026). Na <strong>Neosul Distribuidora</strong> automatizei
+      compras, precificação e logística com <strong>Python, pandas, RPA e SQL Server</strong>, e construí o
+      <strong>NEROS</strong>, portal interno de indicadores, estoque e atendimento. Uso IA no desenvolvimento,
+      com revisão e testes próprios, e dentro dos produtos.
+    </p>
+  </section>
+
+  <section>
+    <h2>Experiência</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <p class="job-title">Analista de Automação Júnior <span class="org">· Neosul Distribuidora</span></p>
+        <p class="when">out/2025 – atual</p>
+      </div>
+      <ul class="bullets">
+        <li>Automatizei a <strong>precificação de compras</strong>: extração no Qlik com Selenium, ETL em pandas e importação
+            no ERP por RPA, entregue como executável à área de compras.</li>
+        <li>Refatorei a precificação em <strong>Clean Architecture</strong>: XML de NF-e, SQL Server (pyodbc),
+            processamento paralelo e RPA com reconhecimento de imagem (OpenCV).</li>
+        <li>Desenvolvi o <strong>NEROS</strong>, portal full-stack (React, tRPC, MySQL) com <span class="num">85 telas</span>,
+            <span class="num">160 tabelas</span> e <span class="num">~2.000 testes</span>, cobrindo estoque (rupturas,
+            superestocados, validades), vendas, chamados com SLA e painéis de TV.</li>
+        <li>Integrei o portal ao ERP e ao SQL Server com conectores Windows e alertas por WhatsApp; migrei-o para servidor
+            próprio (Linux, nginx/TLS, Cloudflare, cron, backup em S3).</li>
+        <li>Criei pipelines Python de endereçamento de flow rack por curva de giro e de carga de custos no SQL Server.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <p class="job-title">Instrutor de Informática <span class="org">· CETESC</span></p>
+        <p class="when">2022 – 2024</p>
+      </div>
+      <ul class="bullets">
+        <li>Conduzi o curso profissionalizante (lógica de programação, HTML/CSS/JavaScript, Excel avançado, design e IA)
+            e escrevi a apostila de design gráfico.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <p class="job-title">Estagiário de Desenvolvimento <span class="org">· Seventh</span></p>
+        <p class="when">2021 – 2022</p>
+      </div>
+      <ul class="bullets">
+        <li>Desenvolvi um serviço Windows em C#/.NET com SQL Server que executa remotamente, via HTTP, os comandos de um software de terceiros.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <p class="job-title">Bolsista de Pesquisa <span class="org">· IFSC</span></p>
+        <p class="when">2021 – 2022</p>
+      </div>
+      <ul class="bullets">
+        <li>Sistema especialista de triagem hospitalar com lógica fuzzy em Python e SQL Server para classificar o risco de cada paciente.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projetos</h2>
+    <article class="project">
+      <div>
+        <h3>OpenDesk</h3>
+        <a class="link" href="https://github.com/gabrielbino/opendesk-portal">github · código aberto</a>
+      </div>
+      <p>Versão pública do NEROS: portal com helpdesk, estoque e indicadores; IA para chat sobre estoque e extração de
+         contratos em PDF. <span class="tech">React · tRPC · MySQL · Docker · LLM</span></p>
+    </article>
+    <article class="project">
+      <div>
+        <h3>Atende-bot</h3>
+        <span class="link">em lançamento</span>
+      </div>
+      <p>SaaS de atendimento e agenda por WhatsApp para pequenos negócios. Regras primeiro e LLM só quando preciso,
+         com custo de IA medido por cliente. <span class="tech">TypeScript · PostgreSQL · Claude · Docker</span></p>
+    </article>
+    <article class="project">
+      <div>
+        <h3>Taxi Growth</h3>
+        <a class="link" href="https://github.com/gabrielbino/painel-trafego-pago-taxi">github · código aberto</a>
+      </div>
+      <p>Liga o anúncio à corrida paga e devolve a conversão com valor real ao Google Ads; fidelização por WhatsApp
+         dentro da LGPD, 147 testes. <span class="tech">TypeScript · MySQL · Google Ads API</span></p>
+    </article>
+  </section>
+
+  <section>
+    <h2>Competências</h2>
+    <dl class="skills">
+      <dt>Automação e dados</dt>
+      <dd>Python, pandas, SQL (SQL Server, MySQL, PostgreSQL), ETL, RPA (Selenium, PyAutoGUI, OpenCV), Excel, Qlik, Power BI</dd>
+      <dt>Desenvolvimento</dt>
+      <dd>TypeScript, React, Node.js, tRPC, Drizzle ORM, C#/.NET, testes (Vitest, pytest)</dd>
+      <dt>Infra e integrações</dt>
+      <dd>Docker, Linux, nginx, Git, APIs REST, WhatsApp, Google Ads API, AWS S3</dd>
+      <dt>IA</dt>
+      <dd>LLMs em produtos (Claude, Gemini), agentes de código (Claude Code, Manus)</dd>
+    </dl>
+  </section>
+
+  <section class="two-col">
+    <div>
+      <h2>Formação</h2>
+      <p class="edu-title">Bacharelado em Sistemas de Informação</p>
+      <p>IFSC · concluído em 2026</p>
+    </div>
+    <div>
+      <h2>Idiomas</h2>
+      <p><strong class="edu-title">Português</strong> nativo · <strong class="edu-title">Inglês</strong> intermediário (leitura técnica)</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

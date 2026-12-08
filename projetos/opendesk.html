@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEROS / OpenDesk — Gabriel Bino</title>
+<meta name="description" content="Estudo de caso: portal corporativo de estoque, indicadores e helpdesk. React, tRPC, MySQL, Docker e IA.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f5e78'/><text x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='white' text-anchor='middle'>GB</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Gabriel<span>.</span>Bino</a>
+    <nav class="nav" aria-label="Principal">
+      <a href="../index.html#projetos">Projetos</a>
+      <a class="cta" href="../curriculo.html">Currículo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="case-hero">
+    <a class="back" href="../index.html#projetos">← Todos os projetos</a>
+    <p class="eyebrow" style="margin-top:20px">Portal corporativo · 2026</p>
+    <h1>NEROS / OpenDesk: estoque, indicadores e helpdesk num portal só</h1>
+    <p class="lead">O NEROS é o portal interno que desenvolvi na Neosul Distribuidora. O OpenDesk é a versão pública dele,
+      com marcas e dados fictícios, que sobe inteira com um comando e serve de demonstração.</p>
+    <dl class="meta">
+      <div><dt>Papel</dt><dd>Desenvolvimento full-stack, dados e infra</dd></div>
+      <div><dt>Período</dt><dd>2026</dd></div>
+      <div><dt>Stack</dt><dd>React 19 · tRPC · MySQL · Drizzle · Docker</dd></div>
+      <div><dt>Links</dt><dd><a href="https://github.com/gabrielbino/opendesk-portal" rel="noopener">Código</a> ·
+        <a href="mailto:contato.gabrielbino@gmail.com?subject=Acesso%20%C3%A0%20demo%20do%20OpenDesk">Pedir acesso à demo</a></dd></div>
+    </dl>
+    <div class="case-media media t-dark">
+      <div class="browser"><img src="../assets/img/opendesk-tv-rupturas.webp" alt="Ranking de rupturas no modo TV"></div>
+    </div>
+  </section>
+
+  <article class="prose">
+    <h2>O problema</h2>
+    <p>Compras, comercial e logística acompanhavam estoque e vendas em relatórios do ERP, do Qlik e em planilhas.
+      Cada pergunta ("o que está zerado?", "o que vence este mês?", "qual indústria está com estoque parado?") exigia
+      montar um relatório na hora. O atendimento de TI, os projetos internos e os alertas de integração também não
+      tinham um lugar só.</p>
+
+    <h2>O que construí</h2>
+    <ul>
+      <li><strong>Controle de estoque:</strong> painéis de Rupturas, Superestocados e Validades Curtas por estado,
+        com filtros, exportação e um modo TV em rotação para a operação acompanhar o dia.</li>
+      <li><strong>Comercial e compras:</strong> Pescador (triagem de produto × política comercial), compradores por
+        marca, associativismo e envio automático de parciais por WhatsApp.</li>
+      <li><strong>Contratos com IA:</strong> o usuário arrasta o PDF de um contrato de repasse, um LLM extrai os dados
+        e a pessoa só confere antes de salvar.</li>
+      <li><strong>Chat sobre estoque:</strong> perguntas em linguagem natural sobre os dados de superestocados.</li>
+      <li><strong>Helpdesk e projetos:</strong> chamados com SLA, kanban, menções e avaliação; projetos com fases,
+        gantt e tarefas diárias.</li>
+      <li><strong>Monitor de integrações:</strong> acompanha os arquivos e pedidos que chegam por FTP e avisa na tela,
+        por som e por WhatsApp quando algo atrasa.</li>
+      <li><strong>Administração:</strong> usuários, grupos e permissões, logs de erro, saúde do sistema e backup.</li>
+    </ul>
+
+    <h2>Decisões técnicas</h2>
+    <ul>
+      <li><strong>SQL do ERP fora do portal.</strong> Uma API própria de "consultas nomeadas" executa queries
+        cadastradas por chave e parâmetros. O portal nunca monta SQL do ERP, e as consultas ganham uma tela para
+        cadastrar e testar.</li>
+      <li><strong>Cérebro e agentes de borda.</strong> A regra fica no portal. Na rede da empresa rodam agentes simples
+        (coletor de arquivos, sincronização de SQL Server, gateway de WhatsApp, coletor de inventário em PowerShell)
+        que só reportam por HTTP.</li>
+      <li><strong>Permissões vindas de uma árvore.</strong> Uma única árvore de módulos gera a tela de atribuição,
+        a visibilidade do menu e a checagem no servidor, com permissões de ler, criar, editar e excluir.</li>
+      <li><strong>Testes desde o começo.</strong> Cerca de 2.000 casos em Vitest cobrem regras de estoque, SLA,
+        permissões e parsing de arquivos.</li>
+      <li><strong>Infra própria.</strong> O NEROS saiu de uma plataforma gerenciada para uma VM Linux com systemd,
+        nginx com TLS, túnel Cloudflare, jobs em cron e backup em S3. O OpenDesk sobe com Docker Compose e tem guia
+        de deploy gratuito.</li>
+      <li><strong>Desenvolvimento com IA.</strong> Usei agentes de código (Claude Code, Manus) para acelerar,
+        sempre com revisão, testes e documentação de cada módulo.</li>
+    </ul>
+
+    <h2>Em números</h2>
+    <div class="numbers">
+      <div><b>85</b><span>telas no NEROS</span></div>
+      <div><b>160</b><span>tabelas no banco</span></div>
+      <div><b>~2.000</b><span>testes automatizados</span></div>
+      <div><b>38</b><span>routers de API (tRPC)</span></div>
+      <div><b>5</b><span>agentes de borda</span></div>
+      <div><b>1 comando</b><span>para subir a demo</span></div>
+    </div>
+    <p class="callout">As telas abaixo são do OpenDesk rodando com o banco de demonstração. Nenhum dado real da empresa aparece aqui.</p>
+  </article>
+
+  <h2 class="prose" style="font-size:24px;letter-spacing:-.02em;color:var(--ink);margin:48px 0 0">Telas</h2>
+  <div class="gallery">
+    <figure><button type="button"><img src="../assets/img/opendesk-tv-superestocados.webp" alt="Modo TV: indústrias superestocadas" loading="lazy"></button><figcaption>Modo TV: indústrias com mais estoque parado</figcaption></figure>
+    <figure><button type="button"><img src="../assets/img/opendesk-validades.webp" alt="Painel de validades curtas" loading="lazy"></button><figcaption>Validades curtas: itens em risco e valor a perder</figcaption></figure>
+    <figure><button type="button"><img src="../assets/img/opendesk-pescador.webp" alt="Pescador: triagem por política" loading="lazy"></button><figcaption>Pescador: triagem de produto por política comercial</figcaption></figure>
+    <figure><button type="button"><img src="../assets/img/opendesk-rupturas.webp" alt="Rupturas por marca" loading="lazy"></button><figcaption>Rupturas por marca, com comprador responsável</figcaption></figure>
+    <figure><button type="button"><img src="../assets/img/opendesk-superestocados.webp" alt="Superestocados" loading="lazy"></button><figcaption>Superestocados: valor imobilizado e cobertura</figcaption></figure>
+    <figure><button type="button"><img src="../assets/img/opendesk-inicio.webp" alt="Tela inicial do portal" loading="lazy"></button><figcaption>Início: módulos liberados conforme a permissão</figcaption></figure>
+  </div>
+  <div class="gallery phones-grid">
+    <figure><button type="button"><img src="../assets/img/opendesk-m-rupturas.webp" alt="Rupturas no celular" loading="lazy"></button><figcaption>Rupturas no celular</figcaption></figure>
+    <figure><button type="button"><img src="../assets/img/opendesk-m-validades.webp" alt="Validades no celular" loading="lazy"></button><figcaption>Validades no celular</figcaption></figure>
+    <figure><button type="button"><img src="../assets/img/opendesk-m-inicio.webp" alt="Início no celular" loading="lazy"></button><figcaption>Início no celular</figcaption></figure>
+  </div>
+
+  <nav class="next" aria-label="Outros estudos de caso">
+    <a href="taxi-growth.html"><small>← Anterior</small><b>Taxi Growth</b></a>
+    <a href="automacoes.html"><small>Próximo →</small><b>Automação de precificação</b></a>
+  </nav>
+</main>
+
+<footer><div class="wrap">Gabriel Fernandes Bino · <a href="mailto:contato.gabrielbino@gmail.com">contato.gabrielbino@gmail.com</a></div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
